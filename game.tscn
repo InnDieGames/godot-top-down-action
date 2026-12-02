@@ -31,6 +31,9 @@ radius = 8.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_6uta2"]
 radius = 57.870544
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_jj4vh"]
+radius = 12.0415945
+
 [node name="scene" type="Node2D" unique_id=2143306220]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=461486099]
@@ -69,5 +72,11 @@ shape = SubResource("CircleShape2D_kjfh8")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/ActivationArea" unique_id=1272725096]
 shape = SubResource("CircleShape2D_6uta2")
 
+[node name="DamageRange" type="Area2D" parent="Enemy" unique_id=1930017793]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/DamageRange" unique_id=78300509]
+shape = SubResource("CircleShape2D_jj4vh")
+
 [connection signal="body_entered" from="Enemy/ActivationArea" to="Enemy" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Enemy/ActivationArea" to="Enemy" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Enemy/DamageRange" to="Enemy" method="_on_damage_range_body_entered"]
